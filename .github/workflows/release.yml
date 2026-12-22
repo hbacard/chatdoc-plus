@@ -1,0 +1,26 @@
+# Pushing a tag such as v2.0.0 publishes that version on PyPI and creates the GitHub release.
+# One-time setup: see "Releasing" in CONTRIBUTING.md.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.2
+      - name: The tag matches the version
+        run: grep -qx "__version__ = \"${GITHUB_REF_NAME#v}\"" src/chatdoc_plus/__init__.py
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: uv build
+      - uses: pypa/gh-action-pypi-publish@v1.14.3
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "ChatDoc+ ${GITHUB_REF_NAME#v}" --notes-file CHANGELOG.md
+        env:
+          GH_TOKEN: ${{ github.token }}

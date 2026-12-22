@@ -1,0 +1,26 @@
+# ChatDoc+ with a Qdrant server. The models run in Ollama on the host.
+# On Linux, Ollama must also listen outside localhost: OLLAMA_HOST=0.0.0.0 ollama serve
+services:
+  app:
+    build: .
+    ports: ["127.0.0.1:8501:8501"]
+    environment:
+      CHATDOC_LLM_BASE_URL: ${CHATDOC_LLM_BASE_URL:-http://host.docker.internal:11434/v1}
+      CHATDOC_LLM_API_KEY: ${CHATDOC_LLM_API_KEY:-}
+      CHATDOC_EMBED_MODEL: ${CHATDOC_EMBED_MODEL:-bge-m3}
+      CHATDOC_QDRANT_URL: http://qdrant:6333
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes: ["chatdoc:/data"]
+    depends_on: [qdrant]
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.21.0
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    volumes: ["qdrant:/qdrant/storage"]
+    restart: unless-stopped
+
+volumes:
+  chatdoc:
+  qdrant:

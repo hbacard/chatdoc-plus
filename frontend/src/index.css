@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/literata";
+
+/* Ink on paper, and six highlighters. Each source gets one, used everywhere it appears. */
+:root {
+  --paper: #ffffff;
+  --desk: #eef2f5;
+  --ink: #18233d;
+  --ink-soft: #55617a;
+  --line: #d3dbe3;
+  --pen: #2440c4;
+  --alert: #b3261e;
+  --hl-0: #ffe14d;
+  --hl-1: #93e6bd;
+  --hl-2: #ffacd0;
+  --hl-3: #9bd4ff;
+  --hl-4: #ffc184;
+  --hl-5: #cdb9ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #171e30;
+    --desk: #101624;
+    --ink: #e7ebf4;
+    --ink-soft: #9ea9c1;
+    --line: #2d3753;
+    --pen: #a3b6ff;
+    --alert: #ff9d94;
+    --hl-0: #6e6000;
+    --hl-1: #125f41;
+    --hl-2: #7d2c55;
+    --hl-3: #155480;
+    --hl-4: #7a4510;
+    --hl-5: #51409a;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-desk: var(--desk);
+  --color-ink: var(--ink);
+  --color-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-pen: var(--pen);
+  --color-alert: var(--alert);
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-serif: "Literata Variable", Georgia, serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  button:not(:disabled),
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--pen);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+  dialog::backdrop {
+    background: rgb(12 18 34 / 0.45);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Text written by a model */
+.prose {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  & > * + * {
+    margin-top: 0.8em;
+  }
+  & :is(h1, h2, h3, h4) {
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.5em;
+  }
+  & > :first-child {
+    margin-top: 0;
+  }
+  & :is(h1, h2) {
+    font-size: 1.15em;
+  }
+  & ul {
+    list-style: disc;
+  }
+  & ol {
+    list-style: decimal;
+  }
+  & :is(ul, ol) {
+    padding-left: 1.4em;
+  }
+  & li + li {
+    margin-top: 0.3em;
+  }
+  & li > :is(ul, ol) {
+    margin-top: 0.3em;
+  }
+  & a.link {
+    color: var(--pen);
+    text-decoration: underline;
+  }
+  & blockquote {
+    border-left: 3px solid var(--line);
+    padding-left: 1em;
+    color: var(--ink-soft);
+  }
+  & code {
+    font-size: 0.9em;
+    background: var(--desk);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+  }
+  & pre {
+    background: var(--desk);
+    padding: 0.8em 1em;
+    overflow-x: auto;
+    border-radius: 4px;
+  }
+  & pre code {
+    background: none;
+    padding: 0;
+  }
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+  & :is(th, td) {
+    border-bottom: 1px solid var(--line);
+    padding: 0.35em 0.9em 0.35em 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  & .katex-display {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.2em 0;
+  }
+}
+
+/* A citation is a touch of the source's highlighter. */
+.cite {
+  display: inline-block;
+  min-width: 1.45em;
+  margin: 0 0.12em;
+  padding: 0 0.3em;
+  font-size: 0.75em;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: center;
+  vertical-align: 0.12em;
+  color: var(--ink);
+  background: var(--hl, var(--line));
+  transition: background 0.4s;
+}
+.cite:hover {
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+mark {
+  color: inherit;
+  background: var(--hl);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.12em 0;
+}
+
+/* The checkbox of a source carries its color. */
+.source-check {
+  appearance: none;
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 1.5px solid var(--ink-soft);
+  display: grid;
+  place-content: center;
+}
+.source-check:checked {
+  background: var(--hl);
+  border-color: var(--hl);
+}
+.source-check:checked::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: var(--ink);
+  clip-path: polygon(14% 44%, 0 60%, 40% 96%, 100% 18%, 84% 6%, 38% 66%);
+}
+.source-check:disabled {
+  opacity: 0.4;
+}
+
+.waiting::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+  animation: dots 1.2s steps(1) infinite;
+}
+@keyframes dots {
+  0% {
+    content: "";
+  }
+  25% {
+    content: ".";
+  }
+  50% {
+    content: "..";
+  }
+  75% {
+    content: "...";
+  }
+}

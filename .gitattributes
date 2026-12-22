@@ -1,0 +1,3 @@
+# Built from frontend/: shipped so that users don't need Node, hidden in reviews.
+src/chatdoc_plus/web/** linguist-generated -diff
+uv.lock linguist-generated

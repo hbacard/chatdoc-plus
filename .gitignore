@@ -1,5 +1,18 @@
-.venv
-.DS_Store
-.env
+.venv/
 __pycache__/
-models/*.gguf
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+node_modules/
+.DS_Store
+
+# Settings and personal data
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Left over from version 1
+models/
